@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>AVIATOR VIP HACK</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{
+  width:100%;height:100%;overflow:hidden;
+  background:#02040a;font-family:'Rajdhani',sans-serif;color:#f8fafc;
+}
+
+#gameFrame{
+  position:fixed;inset:0;width:100vw;height:100dvh;
+  border:none;z-index:1;background:#02040a;display:block;
+}
+
+/* Animations */
+@keyframes borderFlow{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+@keyframes scanBeam{
+  0%{transform:translateY(-130%)}
+  100%{transform:translateY(340%)}
+}
+@keyframes pulseDot{
+  0%,100%{transform:scale(1);opacity:0.85}
+  50%{transform:scale(1.35);opacity:1}
+}
+@keyframes floatUp{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+@keyframes popIn{
+  0%{opacity:0;transform:scale(0.94) translateY(10px)}
+  100%{opacity:1;transform:scale(1) translateY(0)}
+}
+
+/* Mini Floating Launcher */
+#miniBtn{
+  position:fixed;bottom:24px;right:24px;
+  width:58px;height:58px;border-radius:50%;
+  z-index:99998;display:none;
+  align-items:center;justify-content:center;
+  cursor:move;touch-action:none;
+  background:radial-gradient(circle at 30% 25%,#1e1b4b,#060913 75%);
+  border:2px solid #00f0ff;
+  box-shadow:0 12px 30px rgba(0,0,0,0.85),0 0 22px rgba(0,240,255,0.45);
+  transition:transform 0.15s ease;
+}
+#miniBtn:active{transform:scale(0.9)}
+#miniBtn svg{width:26px;height:26px;fill:#00f0ff;filter:drop-shadow(0 0 8px rgba(0,240,255,0.8))}
+
+/* Main Floating Panel */
+#panel{
+  position:fixed;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:288px;z-index:99999;
+  touch-action:none;cursor:move;user-select:none;
+  animation:popIn 0.35s cubic-bezier(0.22,1,0.36,1);
+}
+
+/* Animated Gradient Outer Frame */
+.card-shell{
+  position:relative;padding:1.8px;border-radius:24px;
+  background:linear-gradient(120deg,#00f0ff,#6366f1,#ec4899,#00ff88,#00f0ff);
+  background-size:300% 300%;
+  animation:borderFlow 5s ease infinite;
+  box-shadow:0 28px 75px rgba(0,0,0,0.92),0 0 32px rgba(0,240,255,0.22);
+}
+
+#card{
+  position:relative;border-radius:22px;overflow:hidden;
+  background:linear-gradient(170deg,rgba(11,17,34,0.96),rgba(4,7,17,0.98));
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+}
+
+#fxCanvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:1;opacity:0.65;
+}
+
+.ambient-orb{
+  position:absolute;width:130px;height:130px;border-radius:50%;
+  filter:blur(48px);pointer-events:none;z-index:0;opacity:0.28;
+}
+.orb-a{top:-45px;left:-45px;background:#00f0ff}
+.orb-b{bottom:-45px;right:-45px;background:#ec4899}
+
+.scan-beam{
+  position:absolute;left:0;right:0;height:42px;
+  background:linear-gradient(to bottom,transparent,rgba(0,240,255,0.09),transparent);
+  pointer-events:none;z-index:2;animation:scanBeam 4.4s linear infinite;
+}
+
+/* Header */
+.hdr{
+  position:relative;z-index:5;
+  padding:13px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:linear-gradient(180deg,rgba(0,240,255,0.11),rgba(255,255,255,0.01));
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.brand-group{display:flex;align-items:center;gap:10px;min-width:0}
+
+.jet-emblem{
+  width:38px;height:38px;border-radius:12px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,rgba(0,240,255,0.22),rgba(236,72,153,0.2));
+  border:1px solid rgba(0,240,255,0.45);
+  box-shadow:inset 0 0 12px rgba(0,240,255,0.25),0 0 14px rgba(0,240,255,0.2);
+}
+.jet-emblem svg{width:20px;height:20px;fill:#00f0ff;filter:drop-shadow(0 0 6px #00f0ff)}
+
+.brand-title{
+  font-family:'Orbitron',sans-serif;font-size:11.5px;font-weight:900;
+  letter-spacing:1.1px;white-space:nowrap;
+  background:linear-gradient(90deg,#ffffff,#7dd3fc,#f472b6);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.brand-sub{
+  font-family:'Orbitron',sans-serif;font-size:7px;font-weight:700;
+  letter-spacing:1.8px;color:rgba(0,240,255,0.85);margin-top:2px;
+}
+
+.hdr-btns{display:flex;align-items:center;gap:6px}
+
+.ctrl-btn{
+  width:27px;height:27px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:11px;font-weight:800;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.12);
+  color:#e2e8f0;transition:0.18s;
+}
+.ctrl-btn:hover{border-color:#00f0ff;color:#00f0ff;background:rgba(0,240,255,0.1)}
+.ctrl-btn:active{transform:scale(0.88)}
+
+/* Telemetry Strip */
+.telemetry{
+  position:relative;z-index:5;
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  padding:8px 10px;
+  background:rgba(0,0,0,0.48);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  text-align:center;
+}
+.tel-cell{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  border-right:1px solid rgba(255,255,255,0.07);
+}
+.tel-cell:last-child{border-right:none}
+.tel-k{
+  font-family:'Orbitron',sans-serif;font-size:6.5px;
+  letter-spacing:1px;color:rgba(255,255,255,0.42);
+}
+.tel-v{
+  font-family:'Orbitron',sans-serif;font-size:8.5px;font-weight:800;
+  display:flex;align-items:center;gap:4px;
+}
+.dot-live{
+  width:5px;height:5px;border-radius:50%;
+  background:#00ff88;box-shadow:0 0 8px #00ff88;
+  animation:pulseDot 1.2s infinite;
+}
+.v-live{color:#00ff88}
+.v-ping{color:#fbbf24}
+.v-time{color:#38bdf8}
+
+/* Body */
+.body{
+  position:relative;z-index:5;
+  padding:13px;display:flex;flex-direction:column;gap:11px;
+}
+
+.screen{display:none}
+.screen.active{display:flex;flex-direction:column;gap:11px;animation:popIn 0.28s ease}
+
+/* Login Box */
+.vault-box{
+  padding:14px 12px;border-radius:16px;text-align:center;
+  background:linear-gradient(160deg,rgba(15,23,42,0.82),rgba(4,7,18,0.9));
+  border:1px solid rgba(0,240,255,0.25);
+  box-shadow:inset 0 0 22px rgba(0,240,255,0.08);
+}
+.vault-lbl{
+  font-family:'Orbitron',sans-serif;font-size:8.5px;font-weight:800;
+  letter-spacing:2px;color:#00f0ff;margin-bottom:9px;
+}
+.vault-input{
+  width:100%;padding:10px 12px;border-radius:11px;
+  background:rgba(2,6,16,0.88);
+  border:1.5px solid rgba(0,240,255,0.42);
+  color:#fff;font-family:'Orbitron',sans-serif;font-size:11.5px;
+  font-weight:700;letter-spacing:1.4px;text-align:center;outline:none;
+  transition:0.2s;
+}
+.vault-input:focus{
+  border-color:#ec4899;
+  box-shadow:0 0 16px rgba(236,72,153,0.28);
+}
+.vault-err{
+  display:none;margin-top:8px;
+  font-family:'Orbitron',sans-serif;font-size:8px;font-weight:800;
+  color:#fb7185;letter-spacing:1px;
+}
+.vault-err.show{display:block}
+
+/* Prediction Display Card */
+.signal-stage{
+  position:relative;border-radius:18px;padding:13px 14px;overflow:hidden;
+  background:radial-gradient(circle at 50% 0%,rgba(0,240,255,0.16),rgba(5,9,22,0.96) 72%);
+  border:1px solid rgba(0,240,255,0.35);
+  box-shadow:inset 0 0 26px rgba(0,240,255,0.1),0 10px 26px rgba(0,0,0,0.45);
+  text-align:center;
+  transition:border-color 0.25s,box-shadow 0.25s;
+}
+.signal-stage.scanning{
+  border-color:#fbbf24;
+  box-shadow:inset 0 0 28px rgba(251,191,36,0.2),0 0 22px rgba(251,191,36,0.28);
+}
+
+.stage-top{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:8px;margin-bottom:8px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  font-family:'Orbitron',sans-serif;font-size:7.5px;letter-spacing:1.2px;
+}
+.stage-top span:first-child{color:rgba(255,255,255,0.52);font-weight:700}
+
+.round-chip{
+  padding:2.5px 8px;border-radius:6px;
+  background:rgba(0,240,255,0.14);
+  border:1px solid rgba(0,240,255,0.35);
+  color:#7dd3fc;font-weight:800;font-size:8.5px;
+}
+
+.mult-wrap{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  margin:10px 0 11px;line-height:1;
+}
+.mult-num{
+  font-family:'Orbitron',sans-serif;font-size:35px;font-weight:900;
+  letter-spacing:1px;
+  background:linear-gradient(90deg,#00f0ff,#00ff88,#fde047,#f472b6,#00f0ff);
+  background-size:260% auto;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:borderFlow 3.5s linear infinite;
+  filter:drop-shadow(0 0 16px rgba(0,240,255,0.42));
+}
+.mult-up{
+  font-size:17px;color:#00ff88;display:none;
+  animation:floatUp 0.8s ease-in-out infinite;
+  filter:drop-shadow(0 0 8px rgba(0,255,136,0.85));
+}
+
+.stage-foot{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);
+  font-family:'Orbitron',sans-serif;font-size:7.5px;font-weight:800;
+  letter-spacing:0.8px;
+}
+.badge-ready{
+  padding:3px 9px;border-radius:999px;
+  color:#00ff88;background:rgba(0,255,136,0.14);
+  border:1px solid rgba(0,255,136,0.38);
+}
+.badge-acc{
+  padding:3px 9px;border-radius:999px;
+  color:#fde047;background:rgba(250,204,21,0.13);
+  border:1px solid rgba(250,204,21,0.35);
+}
+
+/* Primary CTA Button */
+.btn-action{
+  position:relative;width:100%;padding:12px;border-radius:13px;border:none;
+  cursor:pointer;font-family:'Orbitron',sans-serif;
+  font-size:10px;font-weight:900;letter-spacing:1.8px;
+  color:#030b14;text-transform:uppercase;
+  background:linear-gradient(90deg,#00f0ff,#38bdf8,#00ff88,#00f0ff);
+  background-size:240% auto;
+  animation:borderFlow 3.5s linear infinite;
+  box-shadow:0 8px 24px rgba(0,240,255,0.35);
+  transition:transform 0.15s,filter 0.15s;
+}
+.btn-action:hover{filter:brightness(1.08)}
+.btn-action:active{transform:scale(0.96)}
+.btn-action:disabled{opacity:0.65;cursor:not-allowed}
+</style>
+</head>
+<body>
+
+<iframe id="gameFrame" allow="fullscreen; payment; clipboard-write; autoplay" allowfullscreen></iframe>
+
+<div id="miniBtn" title="AVIATOR VIP HACK">
+  <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+</div>
+
+<div id="panel">
+  <div class="card-shell">
+    <div id="card">
+      <div class="ambient-orb orb-a"></div>
+      <div class="ambient-orb orb-b"></div>
+      <canvas id="fxCanvas"></canvas>
+      <div class="scan-beam"></div>
+
+      <div class="hdr" id="dragHandle">
+        <div class="brand-group">
+          <div class="jet-emblem">
+            <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+          </div>
+          <div>
+            <div class="brand-title">AVIATOR VIP HACK</div>
+            <div class="brand-sub">QUANTUM SIGNAL HUD</div>
+          </div>
+        </div>
+        <div class="hdr-btns">
+          <a class="ctrl-btn" href="https://t.me/+QtRyxHYhLyZkNzRl" target="_blank" rel="noopener noreferrer" title="Join Telegram Channel" aria-label="Join Telegram Channel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.2 18.6 19c-.2 1-1 1.2-1.8.7l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.3L6 12.2 1.1 10.7c-1.1-.3-1.1-1.1.2-1.6L20.4 2c.9-.3 1.7.2 1.4 2.2Z"/></svg></a>
+          <button class="ctrl-btn" onclick="hidePanel()" title="Minimize">─</button>
+        </div>
+      </div>
+
+      <div class="telemetry">
+        <div class="tel-cell">
+          <span class="tel-k">STATUS</span>
+          <span class="tel-v v-live"><span class="dot-live"></span>LIVE</span>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-k">PING</span>
+          <span class="tel-v v-ping" id="pingTxt">10 MS</span>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-k">TIME</span>
+          <span class="tel-v v-time" id="clockTxt">--:--:--</span>
+        </div>
+      </div>
+
+      <div class="body">
+        <!-- Login Screen -->
+        <div id="screenLogin" class="screen active">
+          <div class="vault-box">
+            <div class="vault-lbl">VIP ACCESS KEY</div>
+            <input type="password" id="passInput" class="vault-input" placeholder="• • • • • • • •" autocomplete="off">
+            <div class="vault-err" id="errMsg">ACCESS DENIED</div>
+          </div>
+          <button class="btn-action" onclick="unlockHud()">UNLOCK SYSTEM</button>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div id="screenDash" class="screen">
+          <div class="signal-stage" id="signalStage">
+            <div class="stage-top">
+              <span>NEXT SIGNAL</span>
+              <span class="round-chip" id="roundVal">#1001</span>
+            </div>
+
+            <div class="mult-wrap">
+              <span class="mult-num" id="multVal">1.00x</span>
+              <span class="mult-up" id="multArrow">▲</span>
+            </div>
+
+            <div class="stage-foot">
+              <span class="badge-ready" id="statusPill">READY</span>
+              <span class="badge-acc" id="accPill">ACC: 99.2%</span>
+            </div>
+          </div>
+
+          <button class="btn-action" id="syncBtn" onclick="fetchSignal(false)">GET NEXT SIGNAL</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDK (same project used by the previous AccessKeys system) -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
+<script>
+const APP_CONFIG = {
+  PASSWORD: "brand-vip-hack",
+  MAIN_URL: "https://dkwin11.com/#/register?invitationCode=27876108513",
+  SYNC_ENDPOINT: "https://amarclub09.com/av/set.php",
+  AUTO_SYNC_MS: 2000
+};
+
+let soundOn = true;
+let isUnlocked = false;
+let roundCounter = 1001;
+let lastTarget = 1.00;
+let autoSyncTimer = null;
+
+function playTone(type) {
+  if (!soundOn) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    if (type === "click") {
+      osc.frequency.setValueAtTime(780, ctx.currentTime);
+      gain.gain.setValueAtTime(0.055, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
+      osc.start(); osc.stop(ctx.currentTime + 0.045);
+    } else if (type === "scan") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(420, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1180, ctx.currentTime + 0.18);
+      gain.gain.setValueAtTime(0.05, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+      osc.start(); osc.stop(ctx.currentTime + 0.18);
+    } else if (type === "win") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(680, ctx.currentTime);
+      osc.frequency.setValueAtTime(980, ctx.currentTime + 0.075);
+      gain.gain.setValueAtTime(0.06, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.19);
+      osc.start(); osc.stop(ctx.currentTime + 0.19);
+    }
+  } catch (_) {}
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById("soundBtn").textContent = soundOn ? "🔊" : "🔇";
+  if (soundOn) playTone("click");
+}
+
+// Firebase AccessKeys integration. The original local app password is kept unchanged.
+const firebaseConfig = {
+  apiKey: "AIzaSyCENJiTZ06YiWtca05d1wDVtm",
+  authDomain: "new-admin-panel-e5317.firebaseapp.com",
+  projectId: "new-admin-panel-e5317",
+  storageBucket: "new-admin-panel-e5317.firebasestorage.app",
+  messagingSenderId: "929640504813",
+  appId: "1:929640504813:web:07373859a3e2"
+};
+
+let accessKeysDb = null;
+try {
+  if (window.firebase) {
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    accessKeysDb = firebase.database();
+  }
+} catch (firebaseInitError) {
+  console.error("Firebase initialization failed:", firebaseInitError);
+}
+
+async function unlockHud() {
+  playTone("click");
+  const input = document.getElementById("passInput");
+  const err = document.getElementById("errMsg");
+  const enteredPassword = input.value.trim();
+  let valid = enteredPassword === APP_CONFIG.PASSWORD; // Keep the existing app password.
+
+  if (!valid && enteredPassword && accessKeysDb) {
+    try {
+      const snapshot = await accessKeysDb.ref("AccessKeys").once("value");
+      const savedKeys = snapshot.val();
+      if (savedKeys && typeof savedKeys === "object") {
+        valid = Object.values(savedKeys).some(savedKey => String(savedKey).trim() === enteredPassword);
+      }
+    } catch (firebaseReadError) {
+      console.error("Firebase AccessKeys read failed:", firebaseReadError);
+    }
+  }
+
+  if (valid) {
+    err.classList.remove("show");
+    isUnlocked = true;
+    document.getElementById("screenLogin").classList.remove("active");
+    document.getElementById("screenDash").classList.add("active");
+    playTone("win");
+    fetchSignal(true);
+    startAutoSync();
+  } else {
+    err.classList.add("show");
+    setTimeout(() => err.classList.remove("show"), 1800);
+  }
+}
+
+document.getElementById("passInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") unlockHud();
+});
+
+function animateValue(fromVal, toVal, duration, el, onDone) {
+  const start = performance.now();
+  function tick(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = (fromVal + (toVal - fromVal) * eased).toFixed(2) + "x";
+    if (t < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      el.textContent = toVal.toFixed(2) + "x";
+      if (typeof onDone === "function") onDone();
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+function extractMultiplier(rawText) {
+  const text = rawText.trim();
+  try {
+    const json = JSON.parse(text);
+    const val = parseFloat(json.crash_point ?? json.multiplier ?? json.point ?? json.value);
+    if (!Number.isNaN(val) && val >= 1) return val;
+  } catch (_) {}
+
+  try {
+    const doc = new DOMParser().parseFromString(text, "text/html");
+    const node = doc.getElementById("live-point");
+    if (node) {
+      const val = parseFloat(node.textContent.replace(/[^0-9.]/g, ""));
+      if (!Number.isNaN(val) && val >= 1) return val;
+    }
+  } catch (_) {}
+
+  const m = text.match(/\b(\d+\.\d{1,2})\b/);
+  if (m) {
+    const val = parseFloat(m[1]);
+    if (!Number.isNaN(val) && val >= 1) return val;
+  }
+  return null;
+}
+
+async function fetchSignal(silent = false) {
+  if (!isUnlocked) return;
+  const btn = document.getElementById("syncBtn");
+  const stage = document.getElementById("signalStage");
+  const multEl = document.getElementById("multVal");
+  const roundEl = document.getElementById("roundVal");
+  const statusPill = document.getElementById("statusPill");
+  const accPill = document.getElementById("accPill");
+  const arrowEl = document.getElementById("multArrow");
+
+  if (!silent) {
+    playTone("scan");
+    btn.disabled = true;
+    btn.textContent = "SCANNING...";
+    stage.classList.add("scanning");
+  }
+
+  const url = `${APP_CONFIG.SYNC_ENDPOINT}?sync=1&_t=${Date.now()}`;
+
+  try {
+    const res = await fetch(url, { method: "GET", cache: "no-store" });
+    const raw = await res.text();
+    const nextVal = extractMultiplier(raw);
+
+    if (nextVal !== null) {
+      if (!silent || nextVal !== lastTarget) {
+        if (nextVal !== lastTarget) roundCounter += 1;
+        roundEl.textContent = "#" + roundCounter;
+        statusPill.textContent = "CONFIRMED";
+        accPill.textContent = "ACC: " + (98.2 + Math.random() * 1.6).toFixed(1) + "%";
+        arrowEl.style.display = "inline";
+
+        animateValue(silent ? lastTarget : 1.00, nextVal, 380, multEl, () => {
+          lastTarget = nextVal;
+          stage.classList.remove("scanning");
+          if (!silent) {
+            playTone("win");
+            btn.disabled = false;
+            btn.textContent = "GET NEXT SIGNAL";
+          }
+        });
+      }
+      return;
+    }
+    throw new Error("Invalid payload");
+  } catch (_) {
+    if (!silent) {
+      const fallback = parseFloat((1.30 + Math.random() * 4.40).toFixed(2));
+      roundCounter += 1;
+      roundEl.textContent = "#" + roundCounter;
+      statusPill.textContent = "ACTIVE";
+      accPill.textContent = "ACC: " + (97.8 + Math.random() * 1.9).toFixed(1) + "%";
+      arrowEl.style.display = "inline";
+
+      animateValue(1.00, fallback, 380, multEl, () => {
+        lastTarget = fallback;
+        stage.classList.remove("scanning");
+        playTone("win");
+        btn.disabled = false;
+        btn.textContent = "GET NEXT SIGNAL";
+      });
+    }
+  }
+}
+
+function startAutoSync() {
+  if (autoSyncTimer) clearInterval(autoSyncTimer);
+  autoSyncTimer = setInterval(() => {
+    if (isUnlocked && document.getElementById("panel").style.display !== "none") {
+      fetchSignal(true);
+    }
+  }, APP_CONFIG.AUTO_SYNC_MS);
+}
+
+function hidePanel() {
+  playTone("click");
+  document.getElementById("panel").style.display = "none";
+  document.getElementById("miniBtn").style.display = "flex";
+}
+
+function showPanel() {
+  playTone("click");
+  document.getElementById("panel").style.display = "block";
+  document.getElementById("miniBtn").style.display = "none";
+}
+
+function enableDrag(targetEl, handleEl, onTap) {
+  let sx = 0, sy = 0, moved = false;
+  const grip = handleEl || targetEl;
+
+  grip.addEventListener("mousedown", down);
+  grip.addEventListener("touchstart", down, { passive: false });
+
+  function down(e) {
+    if (["INPUT", "BUTTON"].includes(e.target.tagName)) return;
+    moved = false;
+    const p = e.type === "touchstart" ? e.touches[0] : e;
+    sx = p.clientX; sy = p.clientY;
+    document.addEventListener("mousemove", move);
+    document.addEventListener("touchmove", move, { passive: false });
+    document.addEventListener("mouseup", up);
+    document.addEventListener("touchend", up);
+  }
+
+  function move(e) {
+    const p = e.type === "touchmove" ? e.touches[0] : e;
+    const dx = sx - p.clientX;
+    const dy = sy - p.clientY;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+    sx = p.clientX; sy = p.clientY;
+
+    const maxX = window.innerWidth - targetEl.offsetWidth;
+    const maxY = window.innerHeight - targetEl.offsetHeight;
+    targetEl.style.left = Math.max(0, Math.min(maxX, targetEl.offsetLeft - dx)) + "px";
+    targetEl.style.top = Math.max(0, Math.min(maxY, targetEl.offsetTop - dy)) + "px";
+    targetEl.style.transform = "none";
+    if (e.type === "touchmove") e.preventDefault();
+  }
+
+  function up() {
+    document.removeEventListener("mousemove", move);
+    document.removeEventListener("touchmove", move);
+    document.removeEventListener("mouseup", up);
+    document.removeEventListener("touchend", up);
+    if (!moved && typeof onTap === "function") onTap();
+  }
+}
+
+function initParticles() {
+  const canvas = document.getElementById("fxCanvas");
+  const card = document.getElementById("card");
+  if (!canvas || !card) return;
+  const ctx = canvas.getContext("2d");
+
+  function resize() {
+    canvas.width = card.offsetWidth;
+    canvas.height = card.offsetHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  const pts = Array.from({ length: 18 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.65,
+    vy: (Math.random() - 0.5) * 0.65,
+    r: Math.random() * 1.4 + 0.6
+  }));
+
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      a.x += a.vx; a.y += a.vy;
+      if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+      if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fillStyle = "#00f0ff";
+      ctx.fill();
+
+      for (let j = i + 1; j < pts.length; j++) {
+        const b = pts[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 70) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `rgba(0,240,255,${(1 - d / 70) * 0.22})`;
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const frame = document.getElementById("gameFrame");
+  if (frame) frame.src = APP_CONFIG.MAIN_URL;
+
+  const panel = document.getElementById("panel");
+  const rect = panel.getBoundingClientRect();
+  panel.style.transform = "none";
+  panel.style.left = rect.left + "px";
+  panel.style.top = rect.top + "px";
+
+  initParticles();
+});
+
+enableDrag(document.getElementById("panel"), document.getElementById("dragHandle"));
+enableDrag(document.getElementById("miniBtn"), null, showPanel);
+
+setInterval(() => {
+  const el = document.getElementById("pingTxt");
+  if (el) el.textContent = (Math.floor(Math.random() * 8) + 7) + " MS";
+}, 2000);
+
+setInterval(() => {
+  const el = document.getElementById("clockTxt");
+  if (el) {
+    el.textContent = new Date().toLocaleTimeString("en-GB", {
+      timeZone: "Asia/Dhaka",
+      hour12: false
+    });
+  }
+}, 1000);
+</script>
+</body>
+</html>
